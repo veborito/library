@@ -9,17 +9,19 @@ dialogButton.addEventListener("click", () => dialog.showModal())
 closeButton.addEventListener("click", () => dialog.close())
 form.addEventListener("submit", addBookForm)
 
-function Book(title, author, pages, read) {
-  if (!new.target) {
-        throw new TypeError("calling Foo constructor without new is invalid");
-  }
-  this.id = crypto.randomUUID();
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.read = read;
-}
+class Book {
+  constructor(title, author, pages, read) {
+    this.id = crypto.randomUUID();
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.read = read;
 
+    if (!new.target) {
+        throw new TypeError("calling Foo constructor without new is invalid");
+    }
+  }
+}
 
 function addBookForm (event) {
   event.preventDefault(); 
